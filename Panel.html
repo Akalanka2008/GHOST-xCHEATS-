@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Premium Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.2);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f97316;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+        .nav-links a:hover {
+            color: #f97316;
+        }
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #f97316;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            margin: 0.5rem;
+        }
+        .btn:hover {
+            background: #ea580c;
+        }
+        .features {
+            padding: 4rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        .features h2 {
+            text-align: center;
+            color: #f97316;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+        .feature-card h3 {
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+        .pricing {
+            padding: 4rem 2rem;
+        }
+        .pricing h2 {
+            text-align: center;
+            color: #f97316;
+            margin-bottom: 3rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+        .pricing-card.featured {
+            border: 2px solid #f97316;
+        }
+        .pricing-card h3 {
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .faq {
+            padding: 4rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        .faq h2 {
+            text-align: center;
+            color: #f97316;
+            margin-bottom: 3rem;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+        }
+        .faq-question {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 1rem;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            cursor: pointer;
+        }
+        .faq-answer {
+            background: rgba(15, 23, 42, 0.3);
+            padding: 1rem;
+            border: 1px solid rgba(249, 115, 22, 0.1);
+            border-top: none;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .contact {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .contact h2 {
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+        .contact p {
+            margin-bottom: 2rem;
+        }
+        .whatsapp-number {
+            color: #25d366;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        footer {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(249, 115, 22, 0.2);
+        }
+        footer a {
+            color: #f97316;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">FF PREMIUM PANEL</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>GHOST xCHEAT!</h1>
+        <p>100% safe and undetectable Free Fire panels for sale in Sri Lanka. Instant delivery and 24/7 support.</p>
+        <a href="https://wa.me/94705290398?text=Hello%20I%20am%20interested%20in%20FF%20Premium%20Panel" class="btn">Contact WhatsApp</a>
+        <a href="#pricing" class="btn" style="background: transparent; border: 2px solid #f97316;">View Pricing</a>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>100% Anti-Ban</h3>
+                <p>Our panels use advanced anti-ban technology to keep your account safe.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Instant Delivery</h3>
+                <p>Get your panel within minutes after payment confirmation.</p>
+            </div>
+            <div class="feature-card">
+                <h3>24/7 Support</h3>
+                <p>Our support team is available around the clock to assist you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2>Choose Your Plan</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter Pack</h3>
+                <div class="price">Rs. 1,500</div>
+                <ul>
+                    <li>1 Week Validity</li>
+                    <li>Basic Features</li>
+                    <li>Main ID Support</li>
+                    <li>Android 11-14</li>
+                </ul>
+                <a href="https://wa.me/94705290398?text=Hello%20I%20am%20interested%20in%20FF%20Premium%20Panel" class="btn">Buy Now</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>VIP Pro</h3>
+                <div class="price">Rs. 3,500</div>
+                <ul>
+                    <li>1 Month Validity</li>
+                    <li>All Features Unlocked</li>
+                    <li>Main ID + Guest Support</li>
+                    <li>Auto Updates</li>
+                </ul>
+                <a href="https://wa.me/94705290398?text=Hello%20I%20am%20interested%20in%20FF%20Premium%20Panel" class="btn">Buy Now</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Legendary</h3>
+                <div class="price">Rs. 8,000</div>
+                <ul>
+                    <li>Lifetime Validity</li>
+                    <li>All Features + Future Updates</li>
+                    <li>Priority Support</li>
+                    <li>Multiple Devices</li>
+                </ul>
+                <a href="https://wa.me/94705290398?text=Hello%20I%20am%20interested%20in%20FF%20Premium%20Panel" class="btn">Buy Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Panel eka ganne kiyada?</div>
+                <div class="faq-answer">WhatsApp එකෙන් contact කරලා payment confirmation එකක් ලැබුණු පසු instant delivery ලැබෙන්න පුළුවන්.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Account ban wenna puluwanda?</div>
+                <div class="faq-answer">නෑ! අපි ගෙන දෙන panels 100% anti-ban සහ safe වේ. කිසිම අවස්ථාවක account ban වෙන්නේ නැහැ.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Payment methods mokak?</div>
+                <div class="faq-answer">Sampath, BOC, Commercial, Dialog ezcash සහ ගැටළුවක් නැතිව වෙනත් payment methods වලින් ගත හැක.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Update problems?</div>
+                <div class="faq-answer">නෑ! අපි ගෙන දෙන panels වලින් lifetime updates ලැබෙනවා. Game update වුණාට panel එකෙන් වැඩ කරනවා.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>GHOST xCHEAT!</h2>
+        <p>Ready to take your gameplay to the next level? Contact us on WhatsApp for quick responses and secure payments.</p>
+        <div class="whatsapp-number">+94705290398</div>
+        <a href="https://wa.me/94705290398?text=Hello%20I%20am%20interested%20in%20FF%20Premium%20Panel" class="btn">Chat on WhatsApp</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 FF Premium Panel. All rights reserved.</p>
+        <p>Powered by advanced gaming solutions | <a href="#contact">Contact Us</a></p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
